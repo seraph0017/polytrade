@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  # Main Application Service
+  app:
+    build: .
+    container_name: polymarket_trade_app
+    volumes:
+      - .:/app
+    environment:
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=polymarket
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=admin_pass
+      - INFLUXDB_URL=http://influxdb:8086
+      - INFLUXDB_TOKEN=my-super-secret-auth-token
+      - INFLUXDB_ORG=my-org
+      - INFLUXDB_BUCKET=polymarket_ticks
+    depends_on:
+      - postgres
+      - influxdb
+    restart: unless-stopped
+
+  # PostgreSQL for Metadata (Markets, Events, User Data)
+  postgres:
+    image: postgres:15-alpine
+    container_name: polymarket_postgres
+    environment:
+      - POSTGRES_DB=polymarket
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=admin_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  # InfluxDB for Time Series Data (Prices, Orderbooks)
+  influxdb:
+    image: influxdb:2.7-alpine
+    container_name: polymarket_influxdb
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=admin
+      - DOCKER_INFLUXDB_INIT_PASSWORD=admin_pass_secure
+      - DOCKER_INFLUXDB_INIT_ORG=my-org
+      - DOCKER_INFLUXDB_INIT_BUCKET=polymarket_ticks
+      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=my-super-secret-auth-token
+    ports:
+      - "8086:8086"
+    volumes:
+      - influxdb_data:/var/lib/influxdb2
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  influxdb_data:

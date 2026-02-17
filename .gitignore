@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment Variables & Secrets
+.env
+.env.*
+!.env.example
+
+# IDE & Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Docker
+docker-compose.override.yml
+
+# Logs
+logs/
+*.log
+
+# Data Storage (Local)
+postgres_data/
+influxdb_data/
+data/db/
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+tests/report/
+
+# OS Specific
+.DS_Store
+Thumbs.db
+
+# Project Specific
+*.csv
+*.json
+!data/models.py
+!config/settings.py
+!package.json
+!tsconfig.json
