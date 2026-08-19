@@ -2,6 +2,9 @@
 __pycache__/
 *.py[cod]
 *$py.class
+.venv/
+venv/
+venv*/
 
 # Environment Variables & Secrets
 .env
@@ -20,11 +23,15 @@ docker-compose.override.yml
 # Logs
 logs/
 *.log
+app.log
 
 # Data Storage (Local)
 postgres_data/
 influxdb_data/
 data/db/
+*.db
+*.sqlite
+*.sqlite-*
 
 # Testing & Coverage
 .pytest_cache/
@@ -37,9 +44,15 @@ tests/report/
 Thumbs.db
 
 # Project Specific
+com.polymarket.trade.plist
+strategy/ai_generated/*.py
+scripts/debug_activity.py
+scripts/debug_positions.py
 *.csv
 *.json
 !data/models.py
 !config/settings.py
 !package.json
 !tsconfig.json
+!polytrade-quant-skill/manifest.json
+!polytrade-quant-skill/tools.json
