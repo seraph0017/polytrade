@@ -44,4 +44,6 @@ def setup_logger(name: str = "polymarket_trade", level: int = logging.INFO, log_
     return logger
 
 # Default logger instance
-logger = setup_logger()
+import os
+os.makedirs("logs", exist_ok=True)
+logger = setup_logger(log_file="logs/system.log")

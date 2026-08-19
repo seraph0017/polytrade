@@ -30,20 +30,27 @@ class Settings(BaseSettings):
 
     # Polymarket API
     # 鉴权相关 - 必须通过环境变量注入，严禁硬编码
-    POLYGON_RPC_URL: str = os.getenv("POLYGON_RPC_URL", "https://polygon-rpc.com")
-    PRIVATE_KEY: str = os.getenv("PRIVATE_KEY", "")  # Wallet Private Key
+    POLYGON_RPC_URL: str = os.getenv("POLYGON_RPC_URL", "https://polygon-bor-rpc.publicnode.com")
+    PRIVATE_KEY: str = os.getenv("PRIVATE_KEY", "")  # Wallet Private Key (Optional for Read-Only)
+    POLYMARKET_ADDRESS: str = os.getenv("POLYMARKET_ADDRESS", "") # Public Address (For Read-Only)
     CLOB_API_KEY: str = os.getenv("CLOB_API_KEY", "")
     CLOB_API_SECRET: str = os.getenv("CLOB_API_SECRET", "")
     CLOB_API_PASSPHRASE: str = os.getenv("CLOB_API_PASSPHRASE", "")
+
 
     # API Endpoints
     GAMMA_API_URL: str = "https://gamma-api.polymarket.com"
     CLOB_API_URL: str = "https://clob.polymarket.com"
     WS_URL: str = "wss://ws-subscriptions-clob.polymarket.com/ws/market"
 
+    # Network / Proxy
+    HTTP_PROXY: str = os.getenv("HTTP_PROXY", "")
+    HTTPS_PROXY: str = os.getenv("HTTPS_PROXY", "")
+
     class Config:
         env_file = ".env"
         case_sensitive = True
+        extra = "ignore"
 
 # Global settings instance
 settings = Settings()

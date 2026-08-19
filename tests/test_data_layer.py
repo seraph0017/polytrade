@@ -36,7 +36,7 @@ async def test_fetcher_fetch_markets(mock_storage):
     mock_response.status = 200
     mock_response.json.return_value = mock_market_data
     
-    mock_session = AsyncMock()
+    mock_session = MagicMock()
     mock_session.get.return_value.__aenter__.return_value = mock_response
     
     fetcher.session = mock_session

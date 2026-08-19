@@ -1,0 +1,46 @@
+{
+  "name": "polytrade-ai-skill",
+  "version": "2.0.0",
+  "description": "AI-powered Polymarket quantitative trading assistant with natural language strategy creation",
+  "author": "Polytrade Team",
+  "license": "MIT",
+  "entry_point": "src.commands:handle_polytrade_command",
+  "commands": [
+    {
+      "name": "polytrade",
+      "description": "Polytrade AI trading assistant",
+      "usage": "/polytrade [command]",
+      "examples": [
+        "/polytrade create expiry arbitrage within 24h with odds > 0.9",
+        "/polytrade view my positions",
+        "/polytrade scan arbitrage opportunities",
+        "/polytrade start monitoring Twitter events"
+      ]
+    }
+  ],
+  "dependencies": {
+    "python": ">=3.10",
+    "packages": [
+      "aiohttp",
+      "pydantic",
+      "pandas",
+      "numpy"
+    ]
+  },
+  "config": {
+    "notification_channel": "whatsapp",
+    "min_event_relevance": 6.0,
+    "check_interval": 300,
+    "auto_save_strategies": true
+  },
+  "integrations": {
+    "x_search": {
+      "enabled": true,
+      "description": "Monitor Twitter/X for relevant events"
+    },
+    "polymarket_api": {
+      "enabled": true,
+      "description": "Connect to Polymarket CLOB and Gamma APIs"
+    }
+  }
+}

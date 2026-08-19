@@ -1,0 +1,45 @@
+{
+  "tools": [
+    {
+      "name": "search_markets",
+      "description": "Search for active prediction markets on Polytrade by keyword. Use this to find Market IDs and basic info.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Keywords to match (e.g. 'Trump', 'Rate Cut')"
+          },
+          "limit": {
+            "type": "integer",
+            "default": 5,
+            "description": "Maximum number of results to return"
+          }
+        },
+        "required": ["query"]
+      }
+    },
+    {
+      "name": "get_risk_analysis",
+      "description": "Calculate quantitative risk metrics (Volatility, Liquidity Score) for a specific market.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "market_id": {
+            "type": "string",
+            "description": "The unique Market ID found via search_markets"
+          }
+        },
+        "required": ["market_id"]
+      }
+    },
+    {
+      "name": "get_account_summary",
+      "description": "Get current account balance and positions to validate strategy feasibility.",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ]
+}

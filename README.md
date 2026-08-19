@@ -7,6 +7,7 @@ A high-performance, enterprise-grade quantitative trading system for Polymarket,
 *   **Microservice Architecture**: Decoupled Data, Strategy, Execution, and Risk layers.
 *   **High-Performance**: Asyncio-based REST and WebSocket clients.
 *   **Data Engine**: Supports real-time Gamma API fetching and WebSocket Orderbook streaming.
+*   **Dashboard**: Streamlit-based monitoring console for real-time Portfolio tracking (Balance, PnL, Positions) and strategy control.
 *   **Storage**: Hybrid storage with PostgreSQL (Metadata) and InfluxDB (Tick Data).
 *   **Execution**: Native EIP-712 signing for CLOB API, secure key management.
 *   **Backtesting**: Built-in tick-level backtest engine.
@@ -17,7 +18,8 @@ A high-performance, enterprise-grade quantitative trading system for Polymarket,
 polymarket_trade/
 ├── config/             # Settings & Environment Variables
 ├── data/               # Market Data (Gamma API, WebSocket, Storage)
-├── execution/          # Order Execution (CLOB API, EIP-712 Signing)
+├── dashboard/          # Streamlit Monitoring Dashboard
+├── execution/          # Order Execution (CLOB API, EIP-712 Signing, Account Management)
 ├── strategy/           # Strategy Logic & Backtest Engine
 ├── risk/               # Risk Management Rules
 ├── ops/                # Logging & Monitoring
@@ -32,6 +34,7 @@ polymarket_trade/
 *   Docker & Docker Compose
 *   Polymarket API Credentials (CLOB API Key/Secret/Passphrase)
 *   Polygon Wallet Private Key (with MATIC for gas if needed, though CLOB is off-chain matching)
+*   Polygon RPC URL (for balance checks)
 
 ### 2. Installation
 ```bash
@@ -52,13 +55,23 @@ Copy `.env.example` to `.env` and fill in your credentials:
 cp .env.example .env
 nano .env
 ```
+Ensure `PRIVATE_KEY` and `POLYGON_RPC_URL` are set for dashboard functionality.
+If you are in a restricted region, configure `HTTP_PROXY` and `HTTPS_PROXY` in `.env` or `config/settings.py`.
 
 ### 4. Running a Demo
+**Dashboard**:
+Launch the monitoring dashboard to view your portfolio and control strategies.
+The dashboard includes a "Strategy Center" for managing automated trading strategies (e.g., Copy Trading, Arbitrage) and viewing system logs.
+```bash
+streamlit run dashboard/app.py
+```
+
 **Backtest Demo (Market Making)**:
 Simulates a market making strategy on synthetic data.
 ```bash
 python scripts/run_backtest_demo.py
 ```
+
 
 **Data Layer Verification**:
 Tests connection to Gamma API and WebSocket.

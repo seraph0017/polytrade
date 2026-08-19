@@ -1,6 +1,18 @@
-from typing import List, Optional, Any
+from typing import List, Optional, Any, Union
 from datetime import datetime
-from pydantic import BaseModel, Field
+import json
+from pydantic import BaseModel, Field, field_validator, BeforeValidator
+from typing_extensions import Annotated
+
+def parse_json_string(v: Any) -> Any:
+    if isinstance(v, str):
+        try:
+            return json.loads(v)
+        except json.JSONDecodeError:
+            return v
+    return v
+
+JsonList = Annotated[List[str], BeforeValidator(parse_json_string)]
 
 class Market(BaseModel):
     id: str
@@ -14,15 +26,15 @@ class Market(BaseModel):
     image: Optional[str] = None
     icon: Optional[str] = None
     description: Optional[str] = None
-    outcomes: Optional[List[str]] = None
-    outcome_prices: Optional[List[str]] = Field(default=None, alias="outcomePrices")
+    outcomes: Optional[JsonList] = None
+    outcome_prices: Optional[JsonList] = Field(default=None, alias="outcomePrices")
     volume: Optional[str] = None
     active: bool
     closed: bool
     market_maker_address: Optional[str] = Field(default=None, alias="marketMakerAddress")
     created_at: Optional[str] = Field(default=None, alias="createdAt")
     updated_at: Optional[str] = Field(default=None, alias="updatedAt")
-    clob_token_ids: Optional[List[str]] = Field(default=None, alias="clobTokenIds")
+    clob_token_ids: Optional[JsonList] = Field(default=None, alias="clobTokenIds")
     accepting_orders: Optional[bool] = Field(default=None, alias="acceptingOrders")
 
 class Event(BaseModel):
